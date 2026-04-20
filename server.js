@@ -253,9 +253,8 @@ app.use(express.urlencoded({ extended: true, limit: '50kb' }));
 
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:3002',
-    methods: ['GET', 'POST'],
-    allowedHeaders: ['Content-Type', 'Authorization']
+    origin: true,
+    credentials: true
   })
 );
 
