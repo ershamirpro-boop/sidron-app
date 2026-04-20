@@ -1,0 +1,16 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Env (סודות)
+.env
+
+# Database (רגיש!)
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

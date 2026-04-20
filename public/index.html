@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <title>סידרון - בקשות סידור עבודה</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpeg" />
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card-bg: #ffffff;
+      --surface: #f8fbfa;
+
+      --primary: #2f7d6d;
+      --primary-hover: #27695b;
+      --primary-soft: #e7f3ef;
+
+      --text: #1f2937;
+      --text-soft: #6b7280;
+
+      --border: #dfe7e4;
+      --border-soft: #ebf0ee;
+
+      --success: #2e7d32;
+      --danger: #c62828;
+      --warning: #b7791f;
+      --secondary: #6b7280;
+
+      --shadow-sm: 0 4px 14px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+
+      --radius: 18px;
+      --auth-width: 460px;
+      --auth-btn-width: 280px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: radial-gradient(circle at top, #f8fbfa 0%, var(--bg) 52%, #eef3f1 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-attachment: fixed;
+    }
+
+    body.login-screen-active {
+      background:
+        linear-gradient(rgba(243, 246, 245, 0.56), rgba(243, 246, 245, 0.56)),
+        url('/assets/login-bg.jpeg') center center / cover no-repeat fixed;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      min-height: 100vh;
+      padding: 18px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-success {
+      background: #edf7ef;
+      color: #1f5f25;
+      border-color: #cfe7d3;
+    }
+
+    .alert-error {
+      background: #fdeeee;
+      color: #8f1f1f;
+      border-color: #f4caca;
+    }
+
+    .alert-info {
+      background: #eef7f4;
+      color: #24574d;
+      border-color: #d6e9e3;
+    }
+
+    .auth-panel {
+      width: 100%;
+      max-width: var(--auth-width);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      direction: rtl;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #9aa4b2;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 125, 109, 0.14);
+    }
+
+    button {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      background: var(--primary);
+      box-shadow: 0 6px 16px rgba(47, 125, 109, 0.18);
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .secondary-btn:hover {
+      background: #f7faf9;
+      color: var(--text);
+    }
+
+    .success-btn {
+      background: var(--success);
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.18);
+    }
+
+    .success-btn:hover {
+      background: #276a2b;
+    }
+
+    .danger-btn {
+      background: var(--danger);
+      box-shadow: 0 6px 16px rgba(198, 40, 40, 0.18);
+    }
+
+    .danger-btn:hover {
+      background: #ab2222;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .auth-actions button {
+      width: 100%;
+      max-width: var(--auth-btn-width);
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .link a {
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .link a:hover { text-decoration: underline; }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .welcome {
+      font-weight: 900;
+      color: var(--text);
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .topbar-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .topbar-actions button {
+      width: 100%;
+    }
+
+    .page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, #63a595 100%);
+    }
+
+    .calendar-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .month-lock-banner {
+      margin-bottom: 14px;
+    }
+
+    .month-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .month-title {
+      text-align: center;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button-group button {
+      width: 220px;
+      max-width: 100%;
+    }
+
+    .sticky-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: linear-gradient(
+        to top,
+        rgba(243, 246, 245, 0.98) 65%,
+        rgba(243, 246, 245, 0.7) 100%
+      );
+      backdrop-filter: blur(8px);
+      padding: 16px 0 12px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .day-header {
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 10px 4px;
+      font-size: 12px;
+      background: #edf4f1;
+      border-radius: 12px;
+    }
+
+    .day-cell {
+      min-height: 88px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .day-cell:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .day-cell.muted {
+      opacity: 0.34;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .day-cell.today {
+      border: 3px solid var(--primary) !important;
+      background: var(--primary-soft) !important;
+      box-shadow: 0 0 0 3px rgba(47, 125, 109, 0.16);
+    }
+
+    .day-cell.today .day-number {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 15px;
+    }
+    
+    .day-cell.today .shift-label {
+      font-weight: 800;
+    }  
+
+    .day-cell.locked {
+      background: #f1f3f2;
+      border-color: #d9dfdd;
+      color: #999;
+      cursor: not-allowed;
+      opacity: 0.82;
+      box-shadow: none;
+    }
+
+    .day-cell.locked:hover {
+      background: #f1f3f2;
+      border-color: #d9dfdd;
+    }
+
+    .day-cell.locked .day-number,
+    .day-cell.locked .shift-label,
+    .day-cell.locked .shift-symbol {
+      color: #999;
+    }
+
+    .day-cell.today,
+    .day-cell.today.locked {
+      border: 3px solid var(--primary) !important;
+      background: var(--primary-soft) !important;
+      box-shadow: 0 0 0 3px rgba(47, 125, 109, 0.16);
+    }
+
+    .day-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .day-number {
+      font-size: 13px;
+      color: #48515d;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .shift-symbol {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .shift-label {
+      font-size: 11px;
+      color: #444;
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.46);
+      z-index: 1000;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      border-radius: 24px 24px 0 0;
+      padding: 22px 16px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 35px rgba(0,0,0,0.18);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .modal-header h2 {
+      font-size: 20px;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 13px 12px;
+      border-radius: 14px;
+      min-height: 54px;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .radio-row:hover {
+      background: #f8fbfa;
+      border-color: var(--primary);
+    }
+
+    .radio-row input[type="radio"] {
+      width: auto;
+      margin: 0;
+      transform: scale(1.15);
+      accent-color: var(--primary);
+    }
+
+    .screen-title {
+      margin-bottom: 18px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .screen-title p {
+      color: var(--text-soft);
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 2px;
+    }
+
+    .brand-header {
+      text-align: center;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-direction: row-reverse;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo {
+      width: 92px;
+      height: auto;
+      display: block;
+      margin: 0;
+      border-radius: 18px;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    .brand-title-image {
+      width: 220px;
+      max-width: calc(100% - 110px);
+      height: auto;
+      display: block;
+      margin: 0;
+    }
+
+    .profile-summary {
+      background: #f8fbfa;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .profile-summary-row {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    .profile-summary-row:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 641px) {
+      .container {
+        padding: 22px;
+      }
+
+      .button-group {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .welcome {
+        text-align: right;
+      }
+
+      .topbar-actions {
+        grid-template-columns: repeat(4, auto);
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topbar-actions button {
+        width: auto;
+        min-width: 140px;
+      }
+
+      .month-nav {
+        grid-template-columns: 1fr 1fr;
+        max-width: 420px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .calendar {
+        gap: 10px;
+      }
+
+      .day-header {
+        font-size: 13px;
+        padding: 11px 6px;
+      }
+
+      .day-cell {
+        min-height: 96px;
+        padding: 10px 8px;
+      }
+
+      .shift-symbol {
+        font-size: 22px;
+      }
+
+      .shift-label {
+        font-size: 11px;
+      }
+
+      .modal {
+        align-items: center;
+        padding: 16px;
+      }
+
+      .modal-content {
+        max-width: 460px;
+        border-radius: 20px;
+        padding: 24px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      body:not(.login-screen-active) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 22px;
+      }
+
+      body:not(.login-screen-active) .app-shell {
+        width: 100%;
+      }
+
+      body:not(.login-screen-active) .container {
+        max-width: 900px;
+        min-height: auto;
+        border-radius: 26px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+        padding: 32px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .auth-panel {
+        padding: 20px 16px 18px;
+      }
+
+      .auth-actions button {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        padding: 16px 12px 20px;
+      }
+
+      .auth-panel {
+        padding: 18px 14px;
+        border-radius: 24px;
+      }
+
+      .header h1,
+      .month-title {
+        font-size: 24px;
+      }
+
+      .brand-row {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 72px;
+      }
+
+      .brand-title-image {
+        width: 170px;
+        max-width: calc(100% - 86px);
+      }
+
+      .screen-title p {
+        font-size: 13px;
+      }
+
+      .calendar {
+        gap: 5px;
+      }
+
+      .day-header {
+        font-size: 10px;
+        padding: 8px 3px;
+      }
+
+      .day-cell {
+        min-height: 74px;
+        padding: 6px 4px;
+      }
+
+      .shift-symbol {
+        font-size: 19px;
+      }
+
+      .shift-label {
+        font-size: 9px;
+      }
+
+      .day-number {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="container">
+      <div id="globalAlertBox"></div>
+
+      <div id="loginPage" class="auth-panel">
+        <div class="screen-title brand-header">
+          <div class="brand-row">
+            <img src="/assets/logo.jpeg" alt="לוגו סידרון" class="brand-logo">
+            <img src="/assets/title.jpeg" alt="סידרון" class="brand-title-image">
+          </div>
+          <p>בקשות סידור עבודה</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">דוא"ל</label>
+            <input type="email" id="loginEmail" required placeholder="example@company.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">סיסמה</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" />
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" id="loginBtn">התחבר</button>
+            <button type="button" class="secondary-btn" onclick="showRegisterPage()">רישום חדש</button>
+          </div>
+        </form>
+
+        <div class="link">
+          <a onclick="showForgotPasswordPage()">שכחתי סיסמה</a>
+        </div>
+      </div>
+
+      <div id="registerPage" class="hidden auth-panel">
+        <div class="screen-title">
+          <div class="brand-row">
+            <img src="/assets/logo.jpeg" alt="לוגו סידרון" class="brand-logo">
+            <img src="/assets/title.jpeg" alt="סידרון" class="brand-title-image">
+          </div>
+          <p>רישום משתמש חדש</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regFirstName">שם פרטי</label>
+            <input type="text" id="regFirstName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regLastName">שם משפחה</label>
+            <input type="text" id="regLastName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">טלפון</label>
+            <input type="tel" id="regPhone" required placeholder="0501234567" />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">דוא"ל</label>
+            <input type="email" id="regEmail" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regLicense">מספר רישיון</label>
+            <input type="text" id="regLicense" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regRoleTitle">תפקיד</label>
+            <select id="regRoleTitle" required>
+              <option value="">בחר תפקיד</option>
+              <option value="רופא">רופא</option>
+              <option value="סיעוד">סיעוד</option>
+              <option value="סטאז׳ר">סטאז׳ר</option>
+              <option value="אחר">אחר</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="regRoleTitleOtherWrap">
+            <label for="regRoleTitleOther">פירוט תפקיד</label>
+            <input type="text" id="regRoleTitleOther" placeholder="הכנס תפקיד" />
+          </div>
+
+          <div class="form-group">
+            <label for="regDepartmentName">מחלקה</label>
+            <select id="regDepartmentName" required>
+              <option value="">בחר מחלקה</option>
+              <option value="מלר״ד">מלר״ד</option>
+              <option value="פנימית א">פנימית א</option>
+              <option value="פנימית ב">פנימית ב</option>
+              <option value="פנימית ג">פנימית ג</option>
+              <option value="פנימית ד">פנימית ד</option>
+              <option value="פנימית ה">פנימית ה</option>
+              <option value="פנימית ו">פנימית ו</option>
+              <option value="פנימית ח">פנימית ח</option>
+              <option value="פנימית ט">פנימית ט</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">סיסמה</label>
+            <input type="password" id="regPassword" required placeholder="לפחות 6 תווים" />
+          </div>
+
+          <div class="form-group">
+            <label for="regPasswordConfirm">אימות סיסמה</label>
+            <input type="password" id="regPasswordConfirm" required />
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" id="registerBtn">רישום</button>
+            <button type="button" class="secondary-btn" onclick="showLoginPage()">חזרה להתחברות</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="forgotPasswordPage" class="hidden auth-panel">
+        <div class="screen-title">
+          <div class="brand-row">
+            <img src="/assets/logo.jpeg" alt="לוגו סידרון" class="brand-logo">
+            <img src="/assets/title.jpeg" alt="סידרון" class="brand-title-image">
+          </div>
+          <p>שחזור סיסמה</p>
+        </div>
+
+        <form id="forgotPasswordForm" novalidate>
+          <div class="form-group">
+            <label for="forgotEmail">דוא"ל</label>
+            <input type="email" id="forgotEmail" required />
+          </div>
+
+          <div class="form-group">
+            <label for="forgotPhone">טלפון</label>
+            <input type="tel" id="forgotPhone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="forgotLicense">מספר רישיון</label>
+            <input type="text" id="forgotLicense" required />
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" id="forgotBtn">שלח סיסמה זמנית</button>
+            <button type="button" class="secondary-btn" onclick="showLoginPage()">חזרה להתחברות</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="shiftPage" class="hidden">
+        <div class="page-card">
+          <div class="topbar">
+            <div class="welcome" id="welcomeText">שלום</div>
+            <div class="topbar-actions">
+              <button type="button" id="editProfileBtn" class="secondary-btn" onclick="openProfileModal()">עריכת פרטים</button>
+              <button type="button" id="managerPortalBtn" class="secondary-btn hidden" onclick="goToManagerPortal()">מנהל סידור</button>
+              <button type="button" id="adminPortalBtn" class="secondary-btn hidden" onclick="goToAdminPortal()">מנהל מערכת</button>
+              <button type="button" class="danger-btn" onclick="logout()">התנתק</button>
+            </div>
+          </div>
+
+          <div class="profile-summary" id="profileSummaryBox">
+            <div class="profile-summary-row"><strong>תפקיד:</strong> <span id="profileRoleText">-</span></div>
+            <div class="profile-summary-row"><strong>מחלקה:</strong> <span id="profileDepartmentText">-</span></div>
+            <div class="profile-summary-row"><strong>דוא"ל:</strong> <span id="profileEmailText">-</span></div>
+            <div class="profile-summary-row"><strong>טלפון:</strong> <span id="profilePhoneText">-</span></div>
+          </div>
+
+          <div id="monthLockBanner" class="alert alert-error hidden month-lock-banner">לא ניתן לשנות בקשות לאחר שליחה</div>
+
+          <div class="header" style="margin-bottom: 0;">
+            <h1 id="monthTitle" class="month-title">חודש</h1>
+            <p class="small-note">בחר ימים, שמור טיוטה, ואז שלח בקשות לחודש</p>
+
+            <div class="month-nav">
+              <button type="button" class="secondary-btn" onclick="changeMonth(-1)">חודש קודם</button>
+              <button type="button" class="secondary-btn" onclick="changeMonth(1)">חודש הבא</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calendar-section">
+          <div class="calendar" id="calendar"></div>
+
+          <div class="button-group sticky-actions">
+            <button type="button" class="secondary-btn" onclick="saveShifts()" id="saveBtn">💾 שמור עריכה</button>
+            <button type="button" class="success-btn" onclick="submitShifts()" id="submitBtn">✓ שלח בקשות</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shiftModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">בחר משמרת</h2>
+      </div>
+
+      <form id="shiftSelectForm">
+        <div class="radio-group">
+          <label class="radio-row"><input type="radio" name="shiftType" value="בוקר" required> 🌅 בוקר</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="ערב"> 🌙 ערב</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="אחר"> ⏱ אחר</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="מילואים"> 🪖 מילואים</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="חופש"> 🏖 חופש</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="לימודים"> 📚 לימודים</label>
+          <label class="radio-row"><input type="radio" name="shiftType" value="__CLEAR__"> ☐ נקה בחירה</label>
+        </div>
+
+        <div id="otherShiftTimes" class="hidden" style="margin-top: 16px;">
+          <div class="form-group">
+            <label for="startTime">שעת כניסה</label>
+            <input type="time" id="startTime" />
+          </div>
+
+          <div class="form-group">
+            <label for="endTime">שעת יציאה</label>
+            <input type="time" id="endTime" />
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit">אישור</button>
+          <button type="button" class="secondary-btn" onclick="closeShiftModal()">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>עריכת פרטים אישיים</h2>
+      </div>
+
+      <form id="profileForm" novalidate>
+        <div class="form-group">
+          <label for="profileFirstName">שם פרטי</label>
+          <input type="text" id="profileFirstName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profileLastName">שם משפחה</label>
+          <input type="text" id="profileLastName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profilePhone">טלפון</label>
+          <input type="tel" id="profilePhone" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profileEmail">דוא"ל</label>
+          <input type="email" id="profileEmail" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profileRoleTitle">תפקיד</label>
+          <select id="profileRoleTitle" required>
+            <option value="">בחר תפקיד</option>
+            <option value="רופא">רופא</option>
+            <option value="סיעוד">סיעוד</option>
+            <option value="סטאז׳ר">סטאז׳ר</option>
+            <option value="אחר">אחר</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="profileRoleTitleOtherWrap">
+          <label for="profileRoleTitleOther">פירוט תפקיד</label>
+          <input type="text" id="profileRoleTitleOther" placeholder="הכנס תפקיד" />
+        </div>
+
+        <div class="form-group">
+          <label for="profileDepartmentName">מחלקה</label>
+          <select id="profileDepartmentName" required>
+            <option value="">בחר מחלקה</option>
+            <option value="מלר״ד">מלר״ד</option>
+            <option value="פנימית א">פנימית א</option>
+            <option value="פנימית ב">פנימית ב</option>
+            <option value="פנימית ג">פנימית ג</option>
+            <option value="פנימית ד">פנימית ד</option>
+            <option value="פנימית ה">פנימית ה</option>
+            <option value="פנימית ו">פנימית ו</option>
+            <option value="פנימית ח">פנימית ח</option>
+            <option value="פנימית ט">פנימית ט</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" id="saveProfileBtn">שמור שינויים</button>
+          <button type="button" class="secondary-btn" onclick="closeProfileModal()">ביטול</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = `${window.location.origin}/api`;
+
+    let currentMonth = new Date();
+    let selectedDay = null;
+    let currentUserName = sessionStorage.getItem('userName') || '';
+    let token = sessionStorage.getItem('token') || '';
+    let userRoles = JSON.parse(sessionStorage.getItem('roles') || '[]');
+    let shiftRequests = {};
+    let monthClosed = false;
+    let monthSubmitted = false;
+    let currentProfile = null;
+
+    let autoSaveTimer = null;
+    const autoSaveDelayMs = 1500;
+    let isSavingInProgress = false;
+    let hasPendingAutoSave = false;
+
+    let dirtyDayMap = new Map();
+    let deletedDaysSet = new Set();
+
+    const shiftSymbols = {
+      'בוקר': '☀️',
+      'ערב': '🌙',
+      'אחר': '⭐',
+      'מילואים': '🎖️',
+      'חופש': '🍹',
+      'לימודים': '🎓'
+    };
+
+    const shiftLabels = {
+      'בוקר': 'בוקר',
+      'ערב': 'ערב',
+      'אחר': 'אחר',
+      'מילואים': 'מילואים',
+      'חופש': 'חופש',
+      'לימודים': 'לימודים'
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function showAlert(message, type = 'info') {
+      const box = document.getElementById('globalAlertBox');
+      box.innerHTML = '';
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+      box.appendChild(alert);
+
+      setTimeout(() => {
+        if (alert.parentNode) {
+          alert.remove();
+        }
+      }, 5000);
+    }
+
+    function updateMonthLockUI() {
+      const saveBtn = document.getElementById('saveBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const banner = document.getElementById('monthLockBanner');
+
+      if (monthClosed) {
+        saveBtn.disabled = true;
+        submitBtn.disabled = true;
+        banner.classList.remove('hidden');
+        banner.textContent = 'החודש סגור לעריכה';
+        return;
+      }
+
+      saveBtn.disabled = false;
+      submitBtn.disabled = false;
+
+      if (monthSubmitted) {
+        banner.classList.remove('hidden');
+        banner.textContent = 'הבקשות נשלחו, עדיין ניתן לערוך עד 3 ימים לפני סוף החודש';
+      } else {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    function updatePortalButtons() {
+      const managerBtn = document.getElementById('managerPortalBtn');
+      const adminBtn = document.getElementById('adminPortalBtn');
+
+      if (Array.isArray(userRoles) && userRoles.includes('manager')) {
+        managerBtn.classList.remove('hidden');
+      } else {
+        managerBtn.classList.add('hidden');
+      }
+
+      if (Array.isArray(userRoles) && userRoles.includes('admin')) {
+        adminBtn.classList.remove('hidden');
+      } else {
+        adminBtn.classList.add('hidden');
+      }
+    }
+
+    function goToManagerPortal() {
+      window.location.href = '/manager.html';
+    }
+
+    function goToAdminPortal() {
+      window.location.href = '/admin.html';
+    }
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      };
+    }
+
+    function clearAuth() {
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('userName');
+      sessionStorage.removeItem('roles');
+      token = '';
+      currentUserName = '';
+      userRoles = [];
+      currentProfile = null;
+    }
+
+    function showLoginPage() {
+      document.body.classList.add('login-screen-active');
+
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('registerPage').classList.add('hidden');
+      document.getElementById('forgotPasswordPage').classList.add('hidden');
+      document.getElementById('shiftPage').classList.add('hidden');
+    }
+
+    function showRegisterPage() {
+      document.body.classList.add('login-screen-active');
+
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('registerPage').classList.remove('hidden');
+      document.getElementById('forgotPasswordPage').classList.add('hidden');
+      document.getElementById('shiftPage').classList.add('hidden');
+    }
+
+    function showForgotPasswordPage() {
+      document.body.classList.add('login-screen-active');
+
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('registerPage').classList.add('hidden');
+      document.getElementById('forgotPasswordPage').classList.remove('hidden');
+      document.getElementById('shiftPage').classList.add('hidden');
+    }
+
+    async function showShiftPage() {
+      document.body.classList.remove('login-screen-active');
+
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('registerPage').classList.add('hidden');
+      document.getElementById('forgotPasswordPage').classList.add('hidden');
+      document.getElementById('shiftPage').classList.remove('hidden');
+
+      document.getElementById('welcomeText').textContent = `שלום ${escapeHtml(currentUserName || '')}`;
+      updatePortalButtons();
+      await loadMyProfile();
+      await loadShiftRequests();
+      renderCalendar();
+    }
+
+    function getYearMonthString(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getDayKey(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
+    function isPastDate(dateObj) {
+      const today = new Date();
+      const todayOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const checkDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      return checkDate < todayOnly;
+    }
+
+    function isToday(dateObj) {
+      const today = new Date();
+      return (
+        dateObj.getFullYear() === today.getFullYear() &&
+        dateObj.getMonth() === today.getMonth() &&
+        dateObj.getDate() === today.getDate()
+      );
+    }
+
+    function isDisplayedMonthClosed() {
+      const today = new Date();
+      const todayOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      const monthEnd = new Date(year, month + 1, 0);
+
+      if (todayOnly > monthEnd) {
+        return true;
+      }
+
+      const closeDate = new Date(year, month, monthEnd.getDate() - 2);
+      return todayOnly >= closeDate;
+    }
+
+    function updateRoleOtherVisibility(selectId, wrapId, inputId) {
+      const select = document.getElementById(selectId);
+      const wrap = document.getElementById(wrapId);
+      const input = document.getElementById(inputId);
+
+      if (select.value === 'אחר') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+        input.value = '';
+      }
+    }
+
+    function getRoleDisplay(profile) {
+      if (!profile) return '-';
+      if (profile.role_title === 'אחר' && profile.role_title_other) {
+        return profile.role_title_other;
+      }
+      return profile.role_title || '-';
+    }
+
+    function updateProfileSummary() {
+      document.getElementById('profileRoleText').textContent = getRoleDisplay(currentProfile);
+      document.getElementById('profileDepartmentText').textContent = currentProfile?.department_name || '-';
+      document.getElementById('profileEmailText').textContent = currentProfile?.email || '-';
+      document.getElementById('profilePhoneText').textContent = currentProfile?.phone || '-';
+    }
+
+    async function loadMyProfile() {
+      if (!token) return;
+
+      try {
+        const response = await fetch(`${API_URL}/me`, {
+          method: 'GET',
+          headers: authHeaders()
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          clearAuth();
+          showLoginPage();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאה בטעינת פרטי המשתמש', 'error');
+          return;
+        }
+
+        currentProfile = data;
+        currentUserName = data.first_name || currentUserName;
+        sessionStorage.setItem('userName', currentUserName);
+        document.getElementById('welcomeText').textContent = `שלום ${escapeHtml(currentUserName || '')}`;
+        updateProfileSummary();
+      } catch (error) {
+        showAlert('שגיאה בטעינת פרטי המשתמש', 'error');
+      }
+    }
+
+    function fillProfileForm() {
+      if (!currentProfile) return;
+
+      document.getElementById('profileFirstName').value = currentProfile.first_name || '';
+      document.getElementById('profileLastName').value = currentProfile.last_name || '';
+      document.getElementById('profilePhone').value = currentProfile.phone || '';
+      document.getElementById('profileEmail').value = currentProfile.email || '';
+      document.getElementById('profileRoleTitle').value = currentProfile.role_title || '';
+      document.getElementById('profileRoleTitleOther').value = currentProfile.role_title_other || '';
+      document.getElementById('profileDepartmentName').value = currentProfile.department_name || '';
+      updateRoleOtherVisibility('profileRoleTitle', 'profileRoleTitleOtherWrap', 'profileRoleTitleOther');
+    }
+
+    function openProfileModal() {
+      fillProfileForm();
+      document.getElementById('profileModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    async function loadShiftRequests() {
+      if (!token) return;
+
+      const yearMonth = getYearMonthString(currentMonth);
+
+      try {
+        const response = await fetch(`${API_URL}/shift-requests/${encodeURIComponent(yearMonth)}`, {
+          method: 'GET',
+          headers: authHeaders()
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          clearAuth();
+          showLoginPage();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאה בטעינת בקשות החודש', 'error');
+          return;
+        }
+
+        shiftRequests = {};
+        clearPendingDirtyState();
+
+        if (autoSaveTimer) {
+          clearTimeout(autoSaveTimer);
+          autoSaveTimer = null;
+        }
+
+        hasPendingAutoSave = false;
+        monthSubmitted = Array.isArray(data) && data.some(row => Number(row.is_submitted) === 1);
+        monthClosed = isDisplayedMonthClosed();
+
+        for (const row of data) {
+          const key = `${row.year_month}-${String(row.day_number).padStart(2, '0')}`;
+          shiftRequests[key] = {
+            type: row.shift_type,
+            startTime: row.start_time || '',
+            endTime: row.end_time || '',
+            isSubmitted: Boolean(row.is_submitted)
+          };
+        }
+
+        updateMonthLockUI();
+      } catch (error) {
+        showAlert('שגיאה בתקשורת עם השרת', 'error');
+      }
+    }
+
+    function renderCalendar() {
+      const calendar = document.getElementById('calendar');
+      calendar.innerHTML = '';
+
+      const dayNames = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
+      dayNames.forEach((day) => {
+        const header = document.createElement('div');
+        header.className = 'day-header';
+        header.textContent = day;
+        calendar.appendChild(header);
+      });
+
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const startDate = new Date(firstDay);
+      startDate.setDate(startDate.getDate() - firstDay.getDay());
+
+      const monthNames = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+      document.getElementById('monthTitle').textContent = `${monthNames[month]} ${year}`;
+
+      let cursor = new Date(startDate);
+
+      while (cursor <= lastDay || cursor.getDay() !== 0) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+
+        const inCurrentMonth = cursor.getMonth() === month;
+        const pastDate = isPastDate(cursor);
+        const todayDate = isToday(cursor);
+
+        if (!inCurrentMonth) {
+          cell.classList.add('muted');
+        }
+
+        if (pastDate || monthClosed) {
+          cell.classList.add('locked');
+        }
+
+        if (todayDate) {
+          cell.classList.add('today');
+        }
+
+        const key = getDayKey(cursor);
+        const shift = shiftRequests[key];
+
+        const inner = document.createElement('div');
+        inner.className = 'day-inner';
+
+        const dayNumber = document.createElement('div');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = cursor.getDate();
+        inner.appendChild(dayNumber);
+
+        if (shift) {
+          const symbol = document.createElement('div');
+          symbol.className = 'shift-symbol';
+          symbol.textContent = shiftSymbols[shift.type] || '•';
+
+          const label = document.createElement('div');
+          label.className = 'shift-label';
+          label.textContent = shiftLabels[shift.type] || shift.type;
+
+          inner.appendChild(symbol);
+          inner.appendChild(label);
+        }
+
+        cell.appendChild(inner);
+
+        if (inCurrentMonth && !pastDate && !monthClosed) {
+          const day = cursor.getDate();
+          cell.addEventListener('click', () => openShiftModal(day));
+        }
+
+        calendar.appendChild(cell);
+        cursor.setDate(cursor.getDate() + 1);
+      }
+    }
+
+    function openShiftModal(day) {
+      const selectedDate = new Date(
+        currentMonth.getFullYear(),
+        currentMonth.getMonth(),
+        day
+      );
+
+      if (monthClosed) {
+        showAlert('החודש סגור לעריכה', 'error');
+        return;
+      }
+
+      if (isPastDate(selectedDate)) {
+        showAlert('לא ניתן לערוך תאריכים שעברו', 'error');
+        return;
+      }
+
+      selectedDay = day;
+      document.getElementById('modalTitle').textContent = `בחר משמרת ליום ${day}`;
+
+      const yearMonth = getYearMonthString(currentMonth);
+      const key = `${yearMonth}-${String(day).padStart(2, '0')}`;
+      const currentShift = shiftRequests[key];
+
+      const form = document.getElementById('shiftSelectForm');
+      const otherShiftTimes = document.getElementById('otherShiftTimes');
+      const startTimeInput = document.getElementById('startTime');
+      const endTimeInput = document.getElementById('endTime');
+
+      form.reset();
+      otherShiftTimes.classList.add('hidden');
+      startTimeInput.value = '';
+      endTimeInput.value = '';
+
+      if (currentShift) {
+        const safeType = CSS.escape(currentShift.type);
+        const radio = document.querySelector(`input[name="shiftType"][value="${safeType}"]`);
+
+        if (radio) {
+          radio.checked = true;
+        }
+
+        if (currentShift.type === 'אחר') {
+          otherShiftTimes.classList.remove('hidden');
+          startTimeInput.value = currentShift.startTime || '';
+          endTimeInput.value = currentShift.endTime || '';
+        }
+      }
+
+      document.getElementById('shiftModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeShiftModal() {
+      document.getElementById('shiftModal').classList.remove('active');
+      document.body.style.overflow = '';
+      selectedDay = null;
+    }
+
+    function markDayForSave(dayNumber, shiftData) {
+      deletedDaysSet.delete(dayNumber);
+      dirtyDayMap.set(dayNumber, {
+        type: shiftData.type,
+        startTime: shiftData.startTime || null,
+        endTime: shiftData.endTime || null
+      });
+    }
+
+    function markDayForDelete(dayNumber) {
+      dirtyDayMap.delete(dayNumber);
+      deletedDaysSet.add(dayNumber);
+    }
+
+    function clearPendingDirtyState() {
+      dirtyDayMap = new Map();
+      deletedDaysSet = new Set();
+    }
+
+    function scheduleAutoSave() {
+      if (!token || monthClosed) {
+        return;
+      }
+
+      hasPendingAutoSave = true;
+
+      if (autoSaveTimer) {
+        clearTimeout(autoSaveTimer);
+      }
+
+      autoSaveTimer = setTimeout(async () => {
+        autoSaveTimer = null;
+
+        if (isSavingInProgress) {
+          scheduleAutoSave();
+          return;
+        }
+
+        if (!hasPendingAutoSave) {
+          return;
+        }
+
+        hasPendingAutoSave = false;
+        await saveShifts(true);
+      }, autoSaveDelayMs);
+    }
+
+    document.getElementById('shiftSelectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (monthClosed) {
+        showAlert('החודש סגור לעריכה', 'error');
+        closeShiftModal();
+        return;
+      }
+
+      const selected = document.querySelector('input[name="shiftType"]:checked');
+      if (!selected || selectedDay === null) {
+        showAlert('בחר סוג משמרת', 'error');
+        return;
+      }
+
+      const shiftType = selected.value;
+      const yearMonth = getYearMonthString(currentMonth);
+      const key = `${yearMonth}-${String(selectedDay).padStart(2, '0')}`;
+
+      const startTime = document.getElementById('startTime').value || '';
+      const endTime = document.getElementById('endTime').value || '';
+
+      if (shiftType === 'אחר' && (!startTime || !endTime)) {
+        showAlert('יש למלא שעות כניסה ויציאה למשמרת מסוג אחר', 'error');
+        return;
+      }
+
+      if (shiftType === '__CLEAR__') {
+        delete shiftRequests[key];
+        markDayForDelete(selectedDay);
+        renderCalendar();
+        closeShiftModal();
+        scheduleAutoSave();
+        return;
+      }
+
+      const newShift = {
+        type: shiftType,
+        startTime,
+        endTime
+      };
+
+      shiftRequests[key] = newShift;
+      markDayForSave(selectedDay, newShift);
+
+      renderCalendar();
+      closeShiftModal();
+      scheduleAutoSave();
+    });
+
+    document.querySelectorAll('input[name="shiftType"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        const box = document.getElementById('otherShiftTimes');
+        if (e.target.value === 'אחר') {
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+          document.getElementById('startTime').value = '';
+          document.getElementById('endTime').value = '';
+        }
+      });
+    });
+
+    document.getElementById('shiftModal').addEventListener('click', (e) => {
+      if (e.target.id === 'shiftModal') {
+        closeShiftModal();
+      }
+    });
+
+    document.getElementById('profileModal').addEventListener('click', (e) => {
+      if (e.target.id === 'profileModal') {
+        closeProfileModal();
+      }
+    });
+
+    async function saveShifts(isAutoSave = false) {
+      if (!token) {
+        if (!isAutoSave) {
+          showAlert('התחבר מחדש', 'error');
+        }
+        return false;
+      }
+
+      if (monthClosed) {
+        if (!isAutoSave) {
+          showAlert('החודש סגור לעריכה', 'error');
+        }
+        return false;
+      }
+
+      if (isSavingInProgress) {
+        hasPendingAutoSave = true;
+        return false;
+      }
+
+      const changes = Array.from(dirtyDayMap.entries()).map(([dayNumber, value]) => ({
+        dayNumber,
+        shiftType: value.type,
+        startTime: value.startTime || null,
+        endTime: value.endTime || null
+      }));
+
+      const deletedDays = Array.from(deletedDaysSet.values());
+
+      if (changes.length === 0 && deletedDays.length === 0) {
+        if (!isAutoSave) {
+          showAlert('אין שינויים חדשים לשמירה', 'info');
+        }
+        return true;
+      }
+
+      isSavingInProgress = true;
+
+      const saveBtn = document.getElementById('saveBtn');
+      if (!isAutoSave) {
+        saveBtn.disabled = true;
+      }
+
+      try {
+        const yearMonth = getYearMonthString(currentMonth);
+
+        const response = await fetch(`${API_URL}/shift-requests/batch-save`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            yearMonth,
+            changes,
+            deletedDays
+          })
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 401 || response.status === 403) {
+          if (response.status === 401) {
+            clearAuth();
+            showLoginPage();
+            showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+            return false;
+          }
+
+          await loadShiftRequests();
+          renderCalendar();
+          throw new Error(data.error || 'החודש סגור לעריכה');
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בשמירה');
+        }
+
+        clearPendingDirtyState();
+
+        if (!isAutoSave) {
+          showAlert(data.message || 'השינויים נשמרו בהצלחה', 'success');
+        }
+
+        await loadShiftRequests();
+        renderCalendar();
+        return true;
+
+      } catch (error) {
+        if (!isAutoSave) {
+          showAlert(error.message || 'שגיאה בשמירה', 'error');
+        } else {
+          console.error('Auto-save failed:', error);
+        }
+        return false;
+
+      } finally {
+        isSavingInProgress = false;
+        updateMonthLockUI();
+
+        if (!isAutoSave) {
+          saveBtn.disabled = false;
+        }
+
+        if (hasPendingAutoSave && !monthClosed) {
+          scheduleAutoSave();
+        }
+      }
+    }
+
+    async function submitShifts() {
+      if (!token) {
+        showAlert('התחבר מחדש', 'error');
+        return;
+      }
+
+      if (monthClosed) {
+        showAlert('החודש סגור לעריכה', 'error');
+        return;
+      }
+
+      const confirmed = confirm('האם אתה בטוח שברצונך לשלוח את בקשות החודש?');
+      if (!confirmed) return;
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+
+      try {
+        const saveOk = await saveShifts();
+        if (!saveOk) {
+          return;
+        }
+
+        const yearMonth = getYearMonthString(currentMonth);
+        const response = await fetch(`${API_URL}/shift-request/submit`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ yearMonth })
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 403) {
+          await loadShiftRequests();
+          renderCalendar();
+          throw new Error(data.error || 'החודש סגור לעריכה');
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בשליחת בקשות');
+        }
+
+        showAlert('בקשות הסידור נשלחו בהצלחה', 'success');
+        await loadShiftRequests();
+        renderCalendar();
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בשליחה', 'error');
+      } finally {
+        updateMonthLockUI();
+        submitBtn.disabled = monthClosed;
+      }
+    }
+
+    async function changeMonth(direction) {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + direction, 1);
+      await loadShiftRequests();
+      renderCalendar();
+    }
+
+    function logout() {
+      clearAuth();
+      shiftRequests = {};
+      monthClosed = false;
+      monthSubmitted = false;
+      updateMonthLockUI();
+      showLoginPage();
+      showAlert('התנתקת בהצלחה', 'success');
+    }
+
+    document.getElementById('regRoleTitle').addEventListener('change', () => {
+      updateRoleOtherVisibility('regRoleTitle', 'regRoleTitleOtherWrap', 'regRoleTitleOther');
+    });
+
+    document.getElementById('profileRoleTitle').addEventListener('change', () => {
+      updateRoleOtherVisibility('profileRoleTitle', 'profileRoleTitleOtherWrap', 'profileRoleTitleOther');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const loginBtn = document.getElementById('loginBtn');
+      loginBtn.disabled = true;
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const response = await fetch(`${API_URL}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאת התחברות', 'error');
+          return;
+        }
+
+        token = data.token;
+        currentUserName = data.userName || email;
+        userRoles = Array.isArray(data.roles) ? data.roles : [];
+
+        sessionStorage.setItem('token', token);
+        sessionStorage.setItem('userName', currentUserName);
+        sessionStorage.setItem('roles', JSON.stringify(userRoles));
+
+        showAlert('התחברות מוצלחת', 'success');
+        await showShiftPage();
+      } catch (error) {
+        showAlert('שגיאה בתקשורת עם השרת', 'error');
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const registerBtn = document.getElementById('registerBtn');
+      registerBtn.disabled = true;
+
+      try {
+        const payload = {
+          firstName: document.getElementById('regFirstName').value.trim(),
+          lastName: document.getElementById('regLastName').value.trim(),
+          phone: document.getElementById('regPhone').value.trim(),
+          email: document.getElementById('regEmail').value.trim(),
+          licenseNumber: document.getElementById('regLicense').value.trim(),
+          roleTitle: document.getElementById('regRoleTitle').value,
+          roleTitleOther: document.getElementById('regRoleTitleOther').value.trim(),
+          departmentName: document.getElementById('regDepartmentName').value,
+          password: document.getElementById('regPassword').value,
+          passwordConfirm: document.getElementById('regPasswordConfirm').value
+        };
+
+        const response = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאה ברישום', 'error');
+          return;
+        }
+
+        showAlert('הרישום בוצע בהצלחה', 'success');
+        document.getElementById('registerForm').reset();
+        updateRoleOtherVisibility('regRoleTitle', 'regRoleTitleOtherWrap', 'regRoleTitleOther');
+        setTimeout(showLoginPage, 1200);
+      } catch (error) {
+        showAlert('שגיאה בתקשורת עם השרת', 'error');
+      } finally {
+        registerBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const saveProfileBtn = document.getElementById('saveProfileBtn');
+      saveProfileBtn.disabled = true;
+
+      try {
+        const payload = {
+          firstName: document.getElementById('profileFirstName').value.trim(),
+          lastName: document.getElementById('profileLastName').value.trim(),
+          phone: document.getElementById('profilePhone').value.trim(),
+          email: document.getElementById('profileEmail').value.trim(),
+          roleTitle: document.getElementById('profileRoleTitle').value,
+          roleTitleOther: document.getElementById('profileRoleTitleOther').value.trim(),
+          departmentName: document.getElementById('profileDepartmentName').value
+        };
+
+        const response = await fetch(`${API_URL}/me/update`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify(payload)
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 401 || response.status === 403) {
+          clearAuth();
+          closeProfileModal();
+          showLoginPage();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאה בעדכון הפרטים', 'error');
+          return;
+        }
+
+        await loadMyProfile();
+        closeProfileModal();
+        showAlert(data.message || 'הפרטים עודכנו בהצלחה', 'success');
+      } catch (error) {
+        showAlert('שגיאה בתקשורת עם השרת', 'error');
+      } finally {
+        saveProfileBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('forgotPasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const forgotBtn = document.getElementById('forgotBtn');
+      forgotBtn.disabled = true;
+
+      try {
+        const payload = {
+          email: document.getElementById('forgotEmail').value.trim(),
+          phone: document.getElementById('forgotPhone').value.trim(),
+          licenseNumber: document.getElementById('forgotLicense').value.trim()
+        };
+
+        const response = await fetch(`${API_URL}/forgot-password-request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (!response.ok) {
+          showAlert(data.error || 'שגיאה בשליחת סיסמה זמנית', 'error');
+          return;
+        }
+
+        showAlert(data.message || 'סיסמה זמנית נשלחה לדוא"ל שלך', 'success');
+        setTimeout(() => {
+          window.location.href = '/reset-password.html';
+        }, 1200);
+        document.getElementById('forgotPasswordForm').reset();
+      } catch (error) {
+        showAlert('שגיאה בתקשורת עם השרת', 'error');
+      } finally {
+        forgotBtn.disabled = false;
+      }
+    });
+
+    if (token) {
+      showShiftPage();
+    } else {
+      showLoginPage();
+    }
+  </script>
+</body>
+</html>

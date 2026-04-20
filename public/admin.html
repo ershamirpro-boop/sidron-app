@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <title>סידרון - מנהל מערכת</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card-bg: #ffffff;
+      --surface: #f8fbfa;
+
+      --primary: #2f7d6d;
+      --primary-hover: #27695b;
+      --primary-soft: #e7f3ef;
+
+      --text: #1f2937;
+      --text-soft: #6b7280;
+
+      --border: #dfe7e4;
+      --border-soft: #ebf0ee;
+
+      --success: #2e7d32;
+      --danger: #c62828;
+      --warning: #b7791f;
+      --secondary: #6b7280;
+
+      --shadow-sm: 0 4px 14px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.08);
+
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: radial-gradient(circle at top, #f8fbfa 0%, var(--bg) 52%, #eef3f1 100%);
+      min-height: 100vh;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, #63a595 100%);
+    }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .title-box h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      color: var(--text);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .title-box p {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 14px;
+      min-height: 50px;
+      padding: 13px 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--primary);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 6px 16px rgba(47, 125, 109, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .secondary-btn:hover {
+      background: #f7faf9;
+      color: var(--text);
+    }
+
+    .danger-btn {
+      background: var(--danger);
+      box-shadow: 0 6px 16px rgba(198, 40, 40, 0.18);
+    }
+
+    .danger-btn:hover {
+      background: #ab2222;
+    }
+
+    .success-btn {
+      background: var(--success);
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.18);
+    }
+
+    .success-btn:hover {
+      background: #276a2b;
+    }
+
+    .warning-btn {
+      background: #d97706;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.18);
+    }
+
+    .warning-btn:hover {
+      background: #b96505;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-success { background: #edf7ef; color: #1f5f25; border-color: #cfe7d3; }
+    .alert-error { background: #fdeeee; color: #8f1f1f; border-color: #f4caca; }
+    .alert-info { background: #eef7f4; color: #24574d; border-color: #d6e9e3; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      direction: rtl;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #9aa4b2;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 125, 109, 0.14);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--primary-soft);
+      border: 1px solid #d9ebe5;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      color: #44615a;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      display: none;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1320px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #eef2f0;
+      text-align: right;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf4f1;
+      color: #2c4f47;
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:hover td {
+      background: #f8fbfa;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge-success {
+      background: #e8f5eb;
+      color: #1f5f25;
+    }
+
+    .badge-danger {
+      background: #fdeeee;
+      color: #8f1f1f;
+    }
+
+    .badge-warning {
+      background: #fff5dc;
+      color: #8a6414;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--text-soft);
+    }
+
+    .mobile-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mobile-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-card-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .mobile-card-sub {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mobile-box {
+      border: 1px solid var(--border);
+      background: #f8fbfa;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .mobile-box-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .mobile-box-value {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .mobile-actions {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .actions-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .small-action-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 12px;
+      width: auto;
+      box-shadow: none;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 24px;
+      }
+
+      .card {
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+
+      .topbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .controls {
+        grid-template-columns: 220px 220px 220px 1fr 180px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .table-wrap {
+        display: block;
+      }
+
+      .mobile-list {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .title-box h1 {
+        font-size: 32px;
+      }
+    }
+
+    @media (min-width: 981px) and (max-width: 1160px) {
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="globalAlertBox"></div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="title-box">
+          <h1>מנהל מערכת</h1>
+          <p id="adminWelcomeText">ניהול משתמשים, חסימות, פתיחת נעילות וצפייה בלוגים</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary-btn" onclick="goBackToUserPortal()">חזרה למערכת</button>
+          <button type="button" id="managerPortalBtn" class="secondary-btn hidden" onclick="goToManagerPortal()">מנהל סידור</button>
+          <button type="button" class="danger-btn" onclick="logout()">התנתק</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="form-group">
+          <label for="userSearchInput">חיפוש משתמש</label>
+          <input type="text" id="userSearchInput" placeholder="שם, אימייל, טלפון, תפקיד, מחלקה" />
+        </div>
+
+        <div class="form-group">
+          <label for="lockFilter">סינון נעילה</label>
+          <select id="lockFilter">
+            <option value="all">הכל</option>
+            <option value="locked">נעולים</option>
+            <option value="unlocked">לא נעולים</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="blockFilter">סינון חסימה</label>
+          <select id="blockFilter">
+            <option value="all">הכל</option>
+            <option value="blocked">חסומים</option>
+            <option value="unblocked">לא חסומים</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="logSearchInput">חיפוש בלוגים</label>
+          <input type="text" id="logSearchInput" placeholder="פעולה, סטטוס, פרטים, IP" />
+        </div>
+
+        <div class="form-group">
+          <button type="button" id="refreshBtn" onclick="loadAdminData()">רענן נתונים</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">מדדי מערכת</div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-title">סה"כ משתמשים</div>
+          <div class="kpi-value" id="kpiTotalUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">משתמשים נעולים</div>
+          <div class="kpi-value" id="kpiLockedUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">משתמשים חסומים</div>
+          <div class="kpi-value" id="kpiBlockedUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">לוגים מוצגים</div>
+          <div class="kpi-value" id="kpiLogsCount">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">ניסיונות כושלים</div>
+          <div class="kpi-value" id="kpiFailedAttempts">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">משתמשים</div>
+
+      <div class="mobile-list" id="mobileUsersList"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>מזהה</th>
+              <th>שם מלא</th>
+              <th>דוא"ל</th>
+              <th>טלפון</th>
+              <th>רישיון</th>
+              <th>תפקיד</th>
+              <th>מחלקה</th>
+              <th>חסימה</th>
+              <th>נעילה</th>
+              <th>ניסיונות כושלים</th>
+              <th>פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">לוגים אחרונים</div>
+
+      <div class="mobile-list" id="mobileLogsList"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>זמן</th>
+              <th>משתמש</th>
+              <th>פעולה</th>
+              <th>פרטים</th>
+              <th>IP</th>
+              <th>סטטוס</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = `${window.location.origin}/api`;
+
+    let token = sessionStorage.getItem('token') || '';
+    let currentUserName = sessionStorage.getItem('userName') || '';
+    let userRoles = JSON.parse(sessionStorage.getItem('roles') || '[]');
+
+    let allUsers = [];
+    let allLogs = [];
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function showAlert(message, type = 'info') {
+      const box = document.getElementById('globalAlertBox');
+      box.innerHTML = '';
+
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+
+      box.appendChild(alert);
+
+      setTimeout(() => {
+        if (alert.parentNode) {
+          alert.remove();
+        }
+      }, 5000);
+    }
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      };
+    }
+
+    function clearAuth() {
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('userName');
+      sessionStorage.removeItem('roles');
+      token = '';
+      currentUserName = '';
+      userRoles = [];
+    }
+
+    function ensureAdminAccess() {
+      if (!token) {
+        window.location.href = '/';
+        return false;
+      }
+
+      const hasAdmin = Array.isArray(userRoles) && userRoles.includes('admin');
+      if (!hasAdmin) {
+        showAlert('אין לך הרשאה למסך מנהל מערכת', 'error');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+        return false;
+      }
+
+      return true;
+    }
+
+    function updateTopBar() {
+      const welcome = document.getElementById('adminWelcomeText');
+      welcome.textContent = `שלום ${escapeHtml(currentUserName || '')} - ניהול משתמשים, חסימות, פתיחת נעילות וצפייה בלוגים`;
+
+      const managerBtn = document.getElementById('managerPortalBtn');
+      if (Array.isArray(userRoles) && (userRoles.includes('manager') || userRoles.includes('admin'))) {
+        managerBtn.classList.remove('hidden');
+      } else {
+        managerBtn.classList.add('hidden');
+      }
+    }
+
+    function goBackToUserPortal() {
+      window.location.href = '/';
+    }
+
+    function goToManagerPortal() {
+      window.location.href = '/manager.html';
+    }
+
+    function logout() {
+      clearAuth();
+      window.location.href = '/';
+    }
+
+    function normalizeText(value) {
+      return String(value || '').trim().toLowerCase();
+    }
+
+    function getRoleDisplay(user) {
+      if (!user) return '-';
+      if (user.role_title === 'אחר' && user.role_title_other) {
+        return user.role_title_other;
+      }
+      return user.role_title || '-';
+    }
+
+    function renderKpis(filteredUsers, filteredLogs) {
+      const totalUsers = filteredUsers.length;
+      const lockedUsers = filteredUsers.filter(user => Number(user.is_locked) === 1).length;
+      const blockedUsers = filteredUsers.filter(user => Number(user.is_blocked) === 1).length;
+      const totalFailedAttempts = filteredUsers.reduce((sum, user) => sum + Number(user.failed_attempts || 0), 0);
+
+      document.getElementById('kpiTotalUsers').textContent = String(totalUsers);
+      document.getElementById('kpiLockedUsers').textContent = String(lockedUsers);
+      document.getElementById('kpiBlockedUsers').textContent = String(blockedUsers);
+      document.getElementById('kpiLogsCount').textContent = String(filteredLogs.length);
+      document.getElementById('kpiFailedAttempts').textContent = String(totalFailedAttempts);
+    }
+
+    function getFilteredUsers() {
+      const searchTerm = normalizeText(document.getElementById('userSearchInput').value);
+      const lockFilter = document.getElementById('lockFilter').value;
+      const blockFilter = document.getElementById('blockFilter').value;
+
+      return allUsers.filter((user) => {
+        const isLocked = Number(user.is_locked) === 1;
+        const isBlocked = Number(user.is_blocked) === 1;
+
+        if (lockFilter === 'locked' && !isLocked) return false;
+        if (lockFilter === 'unlocked' && isLocked) return false;
+
+        if (blockFilter === 'blocked' && !isBlocked) return false;
+        if (blockFilter === 'unblocked' && isBlocked) return false;
+
+        if (!searchTerm) return true;
+
+        const combined = normalizeText([
+          `${user.first_name || ''} ${user.last_name || ''}`,
+          user.email,
+          user.phone,
+          user.id,
+          user.license_number,
+          user.department_name,
+          user.role_title,
+          user.role_title_other
+        ].join(' '));
+
+        return combined.includes(searchTerm);
+      });
+    }
+
+    function getFilteredLogs() {
+      const searchTerm = normalizeText(document.getElementById('logSearchInput').value);
+
+      return allLogs.filter((log) => {
+        if (!searchTerm) return true;
+
+        const combined = normalizeText([
+          log.user_id,
+          log.action,
+          log.details,
+          log.ip_address,
+          log.status,
+          log.created_at
+        ].join(' '));
+
+        return combined.includes(searchTerm);
+      });
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('usersTableBody');
+      const mobileBox = document.getElementById('mobileUsersList');
+
+      tbody.innerHTML = '';
+      mobileBox.innerHTML = '';
+
+      const filteredUsers = getFilteredUsers();
+
+      if (filteredUsers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="muted">לא נמצאו משתמשים להצגה.</td>
+          </tr>
+        `;
+        mobileBox.innerHTML = `<div class="muted">לא נמצאו משתמשים להצגה.</div>`;
+        return;
+      }
+
+      for (const user of filteredUsers) {
+        const tr = document.createElement('tr');
+
+        const fullName = `${user.first_name || ''} ${user.last_name || ''}`.trim();
+        const isLocked = Number(user.is_locked) === 1;
+        const isBlocked = Number(user.is_blocked) === 1;
+        const roleDisplay = getRoleDisplay(user);
+
+        tr.innerHTML = `
+          <td>${Number(user.id || 0)}</td>
+          <td>${escapeHtml(fullName)}</td>
+          <td>${escapeHtml(user.email || '')}</td>
+          <td>${escapeHtml(user.phone || '')}</td>
+          <td>${escapeHtml(user.license_number || '')}</td>
+          <td>${escapeHtml(roleDisplay)}</td>
+          <td>${escapeHtml(user.department_name || '-')}</td>
+          <td>
+            ${isBlocked
+              ? '<span class="badge badge-danger">חסום</span>'
+              : '<span class="badge badge-success">לא חסום</span>'}
+          </td>
+          <td>
+            ${isLocked
+              ? '<span class="badge badge-warning">נעול</span>'
+              : '<span class="badge badge-success">פעיל</span>'}
+          </td>
+          <td>${Number(user.failed_attempts || 0)}</td>
+          <td>
+            <div class="actions-inline">
+              ${isBlocked
+                ? `<button type="button" class="success-btn small-action-btn" onclick="unblockUser(${Number(user.id)})">שחרר חסימה</button>`
+                : `<button type="button" class="danger-btn small-action-btn" onclick="blockUser(${Number(user.id)})">חסום משתמש</button>`}
+              ${isLocked
+                ? `<button type="button" class="warning-btn small-action-btn" onclick="unlockUser(${Number(user.id)})">שחרר נעילה</button>`
+                : '<span class="muted">-</span>'}
+            </div>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+
+        const mobileCard = document.createElement('div');
+        mobileCard.className = 'mobile-card';
+        mobileCard.innerHTML = `
+          <div class="mobile-card-top">
+            <div>
+              <div class="mobile-card-title">${escapeHtml(fullName)}</div>
+              <div class="mobile-card-sub">
+                מזהה: ${Number(user.id || 0)}<br>
+                ${escapeHtml(user.email || '')}<br>
+                ${escapeHtml(user.phone || '')}
+              </div>
+            </div>
+            <div>
+              ${isBlocked
+                ? '<span class="badge badge-danger">חסום</span>'
+                : '<span class="badge badge-success">לא חסום</span>'}
+              ${isLocked
+                ? '<span class="badge badge-warning">נעול</span>'
+                : '<span class="badge badge-success">פעיל</span>'}
+            </div>
+          </div>
+
+          <div class="mobile-grid">
+            <div class="mobile-box">
+              <div class="mobile-box-label">תפקיד</div>
+              <div class="mobile-box-value">${escapeHtml(roleDisplay)}</div>
+            </div>
+            <div class="mobile-box">
+              <div class="mobile-box-label">מחלקה</div>
+              <div class="mobile-box-value">${escapeHtml(user.department_name || '-')}</div>
+            </div>
+            <div class="mobile-box">
+              <div class="mobile-box-label">רישיון</div>
+              <div class="mobile-box-value">${escapeHtml(user.license_number || '-')}</div>
+            </div>
+            <div class="mobile-box">
+              <div class="mobile-box-label">ניסיונות כושלים</div>
+              <div class="mobile-box-value">${Number(user.failed_attempts || 0)}</div>
+            </div>
+          </div>
+
+          <div class="mobile-actions">
+            ${isBlocked
+              ? `<button type="button" class="success-btn" onclick="unblockUser(${Number(user.id)})">שחרר חסימה</button>`
+              : `<button type="button" class="danger-btn" onclick="blockUser(${Number(user.id)})">חסום משתמש</button>`}
+            ${isLocked
+              ? `<button type="button" class="warning-btn" onclick="unlockUser(${Number(user.id)})">שחרר נעילה</button>`
+              : ''}
+          </div>
+        `;
+        mobileBox.appendChild(mobileCard);
+      }
+    }
+
+    function renderLogsTable() {
+      const tbody = document.getElementById('logsTableBody');
+      const mobileBox = document.getElementById('mobileLogsList');
+
+      tbody.innerHTML = '';
+      mobileBox.innerHTML = '';
+
+      const filteredLogs = getFilteredLogs();
+
+      if (filteredLogs.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="muted">לא נמצאו לוגים להצגה.</td>
+          </tr>
+        `;
+        mobileBox.innerHTML = `<div class="muted">לא נמצאו לוגים להצגה.</div>`;
+        return;
+      }
+
+      for (const log of filteredLogs) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(log.created_at || '')}</td>
+          <td>${log.user_id === null || log.user_id === undefined ? '-' : Number(log.user_id)}</td>
+          <td>${escapeHtml(log.action || '')}</td>
+          <td>${escapeHtml(log.details || '')}</td>
+          <td>${escapeHtml(log.ip_address || '')}</td>
+          <td>${escapeHtml(log.status || '')}</td>
+        `;
+        tbody.appendChild(tr);
+
+        const mobileCard = document.createElement('div');
+        mobileCard.className = 'mobile-card';
+        mobileCard.innerHTML = `
+          <div class="mobile-card-top">
+            <div>
+              <div class="mobile-card-title">${escapeHtml(log.action || '') || 'לוג'}</div>
+              <div class="mobile-card-sub">${escapeHtml(log.created_at || '')}</div>
+            </div>
+            <div><span class="badge badge-warning">${escapeHtml(log.status || '-')}</span></div>
+          </div>
+
+          <div class="mobile-grid">
+            <div class="mobile-box">
+              <div class="mobile-box-label">משתמש</div>
+              <div class="mobile-box-value">${log.user_id === null || log.user_id === undefined ? '-' : Number(log.user_id)}</div>
+            </div>
+            <div class="mobile-box">
+              <div class="mobile-box-label">IP</div>
+              <div class="mobile-box-value">${escapeHtml(log.ip_address || '')}</div>
+            </div>
+            <div class="mobile-box" style="grid-column: 1 / -1;">
+              <div class="mobile-box-label">פרטים</div>
+              <div class="mobile-box-value">${escapeHtml(log.details || '')}</div>
+            </div>
+          </div>
+        `;
+        mobileBox.appendChild(mobileCard);
+      }
+    }
+
+    function renderAll() {
+      const filteredUsers = getFilteredUsers();
+      const filteredLogs = getFilteredLogs();
+
+      renderKpis(filteredUsers, filteredLogs);
+      renderUsersTable();
+      renderLogsTable();
+    }
+
+    async function loadUsers() {
+      const response = await fetch(`${API_URL}/admin/users`, {
+        method: 'GET',
+        headers: authHeaders()
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        clearAuth();
+        showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+        return false;
+      }
+
+      if (response.status === 403) {
+        showAlert(data.error || 'אין הרשאה לנתוני משתמשים', 'error');
+        return false;
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || 'שגיאה בטעינת משתמשים');
+      }
+
+      allUsers = Array.isArray(data) ? data : [];
+      return true;
+    }
+
+    async function loadLogs() {
+      const response = await fetch(`${API_URL}/admin/logs`, {
+        method: 'GET',
+        headers: authHeaders()
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        clearAuth();
+        showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+        return false;
+      }
+
+      if (response.status === 403) {
+        showAlert(data.error || 'אין הרשאה לנתוני לוגים', 'error');
+        return false;
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || 'שגיאה בטעינת לוגים');
+      }
+
+      allLogs = Array.isArray(data) ? data : [];
+      return true;
+    }
+
+    async function loadAdminData() {
+      const refreshBtn = document.getElementById('refreshBtn');
+      refreshBtn.disabled = true;
+
+      try {
+        const usersOk = await loadUsers();
+        if (!usersOk) return;
+
+        const logsOk = await loadLogs();
+        if (!logsOk) return;
+
+        renderAll();
+        showAlert('נתוני מנהל מערכת נטענו בהצלחה', 'success');
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בטעינת נתוני מנהל מערכת', 'error');
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    async function unlockUser(userId) {
+      const confirmed = confirm(`האם לשחרר נעילה למשתמש ${userId}?`);
+      if (!confirmed) return;
+
+      try {
+        const response = await fetch(`${API_URL}/admin/unlock-user/${encodeURIComponent(userId)}`, {
+          method: 'POST',
+          headers: authHeaders()
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+          clearAuth();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1200);
+          return;
+        }
+
+        if (response.status === 403) {
+          showAlert(data.error || 'אין הרשאה לשחרור נעילה', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בשחרור נעילה');
+        }
+
+        showAlert(data.message || 'הנעילה שוחררה בהצלחה', 'success');
+        await loadAdminData();
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בשחרור נעילה', 'error');
+      }
+    }
+
+    async function blockUser(userId) {
+      const confirmed = confirm(`האם לחסום את המשתמש ${userId}?`);
+      if (!confirmed) return;
+
+      try {
+        const response = await fetch(`${API_URL}/admin/block-user/${encodeURIComponent(userId)}`, {
+          method: 'POST',
+          headers: authHeaders()
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+          clearAuth();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1200);
+          return;
+        }
+
+        if (response.status === 403) {
+          showAlert(data.error || 'אין הרשאה לחסימת משתמש', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בחסימת משתמש');
+        }
+
+        showAlert(data.message || 'המשתמש נחסם בהצלחה', 'success');
+        await loadAdminData();
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בחסימת משתמש', 'error');
+      }
+    }
+
+    async function unblockUser(userId) {
+      const confirmed = confirm(`האם להסיר חסימה מהמשתמש ${userId}?`);
+      if (!confirmed) return;
+
+      try {
+        const response = await fetch(`${API_URL}/admin/unblock-user/${encodeURIComponent(userId)}`, {
+          method: 'POST',
+          headers: authHeaders()
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+          clearAuth();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1200);
+          return;
+        }
+
+        if (response.status === 403) {
+          showAlert(data.error || 'אין הרשאה להסרת חסימה', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בהסרת חסימה');
+        }
+
+        showAlert(data.message || 'חסימת המשתמש הוסרה בהצלחה', 'success');
+        await loadAdminData();
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בהסרת חסימה', 'error');
+      }
+    }
+
+    function bindFilters() {
+      document.getElementById('userSearchInput').addEventListener('input', renderAll);
+      document.getElementById('lockFilter').addEventListener('change', renderAll);
+      document.getElementById('blockFilter').addEventListener('change', renderAll);
+      document.getElementById('logSearchInput').addEventListener('input', renderAll);
+    }
+
+    function initPage() {
+      if (!ensureAdminAccess()) {
+        return;
+      }
+
+      updateTopBar();
+      bindFilters();
+      loadAdminData();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>

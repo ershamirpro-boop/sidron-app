@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <title>סידרון - מנהל סידור</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --card-bg: #ffffff;
+      --surface: #f8fbfa;
+
+      --primary: #2f7d6d;
+      --primary-hover: #27695b;
+      --primary-soft: #e7f3ef;
+
+      --text: #1f2937;
+      --text-soft: #6b7280;
+
+      --border: #dfe7e4;
+      --border-soft: #ebf0ee;
+
+      --success: #2e7d32;
+      --danger: #c62828;
+      --warning: #b7791f;
+      --secondary: #6b7280;
+
+      --shadow-sm: 0 4px 14px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.08);
+
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: radial-gradient(circle at top, #f8fbfa 0%, var(--bg) 52%, #eef3f1 100%);
+      min-height: 100vh;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, #63a595 100%);
+    }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title-box h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      color: var(--text);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .title-box p {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 14px;
+      min-height: 50px;
+      padding: 13px 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--primary);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 6px 16px rgba(47, 125, 109, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .secondary-btn:hover {
+      background: #f7faf9;
+      color: var(--text);
+    }
+
+    .danger-btn {
+      background: var(--danger);
+      box-shadow: 0 6px 16px rgba(198, 40, 40, 0.18);
+    }
+
+    .danger-btn:hover {
+      background: #ab2222;
+    }
+
+    .success-btn {
+      background: var(--success);
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.18);
+    }
+
+    .success-btn:hover {
+      background: #276a2b;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-success { background: #edf7ef; color: #1f5f25; border-color: #cfe7d3; }
+    .alert-error { background: #fdeeee; color: #8f1f1f; border-color: #f4caca; }
+    .alert-info { background: #eef7f4; color: #24574d; border-color: #d6e9e3; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .form-group {
+      min-width: 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      direction: rtl;
+      background: #fff;
+      display: block;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #9aa4b2;
+    }
+
+    input[type="month"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 125, 109, 0.14);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--primary-soft);
+      border: 1px solid #d9ebe5;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      color: #44615a;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .breakdown-item {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbfa 100%);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .breakdown-item .name {
+      font-weight: 800;
+      color: #46515c;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .breakdown-item .count {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      display: none;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #eef2f0;
+      text-align: right;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf4f1;
+      color: #2c4f47;
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:hover td {
+      background: #f8fbfa;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-success {
+      background: #e8f5eb;
+      color: #1f5f25;
+    }
+
+    .badge-warning {
+      background: #fff5dc;
+      color: #8a6414;
+    }
+
+    .details-box {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafcfb 100%);
+    }
+
+    .details-user {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .details-user h3 {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .details-empty {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .details-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .details-meta {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      border: 1px solid #ebf0ee;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f9fbfa;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .muted {
+      color: var(--text-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mobile-users {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mobile-user-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-user-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-user-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .mobile-user-meta {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .mobile-user-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      background: #f8fbfa;
+      border-radius: 14px;
+      padding: 11px 10px;
+    }
+
+    .mini-stat-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .mini-stat-value {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 24px;
+      }
+
+      .card {
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+
+      .topbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .controls {
+        grid-template-columns: 220px 180px 180px 180px 1fr 180px;
+        gap: 12px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .breakdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .table-wrap {
+        display: block;
+      }
+
+      .mobile-users {
+        display: none;
+      }
+
+      .details-row {
+        grid-template-columns: 120px 150px 180px 120px 120px;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .title-box h1 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .title-box h1 {
+        font-size: 24px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-user-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mobile-user-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .mobile-user-name {
+        font-size: 17px;
+      }
+
+      .mini-stat-value {
+        font-size: 18px;
+      }
+
+      input[type="month"] {
+        font-size: 15px;
+        padding: 12px 10px;
+      }
+    }
+
+    @media (min-width: 981px) and (max-width: 1160px) {
+      .controls {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="globalAlertBox"></div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="title-box">
+          <h1>מנהל סידור</h1>
+          <p id="managerWelcomeText">צפייה בריכוז בקשות עובדים לפי חודש</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary-btn" onclick="goBackToUserPortal()">חזרה למערכת</button>
+          <button type="button" id="adminPortalBtn" class="secondary-btn hidden" onclick="goToAdminPortal()">מנהל מערכת</button>
+          <button type="button" id="sendReportBtn" class="success-btn" onclick="sendManagerReport()">שלח דוח</button>
+          <button type="button" class="danger-btn" onclick="logout()">התנתק</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="form-group">
+          <label for="reportMonth">חודש דוח</label>
+          <input type="month" id="reportMonth" />
+        </div>
+
+        <div class="form-group">
+          <label>&nbsp;</label>
+          <button type="button" class="secondary-btn" onclick="changeReportMonth(-1)">חודש קודם</button>
+        </div>
+
+        <div class="form-group">
+          <label>&nbsp;</label>
+          <button type="button" class="secondary-btn" onclick="changeReportMonth(1)">חודש הבא</button>
+        </div>
+
+        <div class="form-group">
+          <label for="submittedFilter">סינון הגשה</label>
+          <select id="submittedFilter">
+            <option value="all">הכל</option>
+            <option value="submitted">הגישו</option>
+            <option value="not_submitted">לא הגישו</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="searchInput">חיפוש עובד</label>
+          <input type="text" id="searchInput" placeholder="שם, אימייל, טלפון, תפקיד, מחלקה" />
+        </div>
+
+        <div class="form-group">
+          <button type="button" id="loadReportBtn" onclick="loadManagerReport()">טען נתוני דוח</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">מדדי חודש</div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-title">סה"כ עובדים</div>
+          <div class="kpi-value" id="kpiTotalUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">הגישו</div>
+          <div class="kpi-value" id="kpiSubmittedUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">לא הגישו</div>
+          <div class="kpi-value" id="kpiNotSubmittedUsers">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">סה"כ בקשות</div>
+          <div class="kpi-value" id="kpiTotalRequests">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">פילוח סוגי משמרת</div>
+      <div class="breakdown-grid" id="shiftBreakdownGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">טבלת עובדים</div>
+
+      <div class="mobile-users" id="mobileUsersSummary"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>שם עובד</th>
+              <th>דוא"ל</th>
+              <th>טלפון</th>
+              <th>תפקיד</th>
+              <th>מחלקה</th>
+              <th>הגיש</th>
+              <th>סה"כ בקשות</th>
+              <th>בוקר</th>
+              <th>ערב</th>
+              <th>חופש</th>
+              <th>מילואים</th>
+              <th>לימודים</th>
+              <th>אחר</th>
+            </tr>
+          </thead>
+          <tbody id="usersSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">פירוט לפי עובד</div>
+      <div class="details-box" id="detailsByUserBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = `${window.location.origin}/api`;
+
+    let token = sessionStorage.getItem('token') || '';
+    let currentUserName = sessionStorage.getItem('userName') || '';
+    let userRoles = JSON.parse(sessionStorage.getItem('roles') || '[]');
+    let currentReportData = null;
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function showAlert(message, type = 'info') {
+      const box = document.getElementById('globalAlertBox');
+      box.innerHTML = '';
+
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+
+      box.appendChild(alert);
+
+      setTimeout(() => {
+        if (alert.parentNode) {
+          alert.remove();
+        }
+      }, 5000);
+    }
+
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      };
+    }
+
+    function clearAuth() {
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('userName');
+      sessionStorage.removeItem('roles');
+      token = '';
+      currentUserName = '';
+      userRoles = [];
+    }
+
+    function ensureManagerAccess() {
+      if (!token) {
+        window.location.href = '/';
+        return false;
+      }
+
+      const hasManager = Array.isArray(userRoles) &&
+        (userRoles.includes('manager') || userRoles.includes('admin'));
+
+      if (!hasManager) {
+        showAlert('אין לך הרשאה למסך מנהל סידור', 'error');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+        return false;
+      }
+
+      return true;
+    }
+
+    function updateTopBar() {
+      const welcome = document.getElementById('managerWelcomeText');
+      welcome.textContent = `שלום ${escapeHtml(currentUserName || '')} - צפייה בריכוז בקשות עובדים לפי חודש`;
+
+      const adminBtn = document.getElementById('adminPortalBtn');
+      if (Array.isArray(userRoles) && userRoles.includes('admin')) {
+        adminBtn.classList.remove('hidden');
+      } else {
+        adminBtn.classList.add('hidden');
+      }
+    }
+
+    function goBackToUserPortal() {
+      window.location.href = '/';
+    }
+
+    function goToAdminPortal() {
+      window.location.href = '/admin.html';
+    }
+
+    function logout() {
+      clearAuth();
+      window.location.href = '/';
+    }
+
+    function getDefaultMonthValue() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getSelectedYearMonth() {
+      return document.getElementById('reportMonth').value;
+    }
+
+    function changeReportMonth(direction) {
+      const reportMonthInput = document.getElementById('reportMonth');
+      const currentValue = reportMonthInput.value;
+
+      if (!currentValue || !/^\d{4}-\d{2}$/.test(currentValue)) {
+        reportMonthInput.value = getDefaultMonthValue();
+        loadManagerReport();
+        return;
+      }
+
+      const [yearStr, monthStr] = currentValue.split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+
+      const newDate = new Date(year, month - 1 + direction, 1);
+      const newValue = `${newDate.getFullYear()}-${String(newDate.getMonth() + 1).padStart(2, '0')}`;
+
+      reportMonthInput.value = newValue;
+      loadManagerReport();
+    }
+
+    function normalizeText(value) {
+      return String(value || '').trim().toLowerCase();
+    }
+
+    function getRoleDisplay(user) {
+      if (!user) return '';
+      if (user.roleDisplay) return user.roleDisplay;
+      if (user.roleTitle === 'אחר' && user.roleTitleOther) return user.roleTitleOther;
+      return user.roleTitle || '';
+    }
+
+    function renderKpis(reportData) {
+      document.getElementById('kpiTotalUsers').textContent = String(reportData?.totals?.totalUsers || 0);
+      document.getElementById('kpiSubmittedUsers').textContent = String(reportData?.totals?.submittedUsers || 0);
+      document.getElementById('kpiNotSubmittedUsers').textContent = String(reportData?.totals?.notSubmittedUsers || 0);
+      document.getElementById('kpiTotalRequests').textContent = String(reportData?.totals?.totalRequests || 0);
+    }
+
+    function renderShiftBreakdown(reportData) {
+      const box = document.getElementById('shiftBreakdownGrid');
+      box.innerHTML = '';
+
+      const items = Array.isArray(reportData?.shiftBreakdown) ? reportData.shiftBreakdown : [];
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="muted">אין נתונים לחודש זה.</div>`;
+        return;
+      }
+
+      for (const item of items) {
+        const card = document.createElement('div');
+        card.className = 'breakdown-item';
+        card.innerHTML = `
+          <div class="name">${escapeHtml(item.shiftType || '')}</div>
+          <div class="count">${Number(item.count || 0)}</div>
+        `;
+        box.appendChild(card);
+      }
+    }
+
+    function getFilteredUsersSummary() {
+      const submittedFilter = document.getElementById('submittedFilter').value;
+      const searchTerm = normalizeText(document.getElementById('searchInput').value);
+
+      const users = Array.isArray(currentReportData?.usersSummary)
+        ? currentReportData.usersSummary
+        : [];
+
+      return users.filter((user) => {
+        if (submittedFilter === 'submitted' && !user.submitted) return false;
+        if (submittedFilter === 'not_submitted' && user.submitted) return false;
+
+        if (!searchTerm) return true;
+
+        const combined = normalizeText([
+          user.fullName,
+          user.email,
+          user.phone,
+          user.roleDisplay,
+          user.roleTitle,
+          user.roleTitleOther,
+          user.departmentName
+        ].join(' '));
+
+        return combined.includes(searchTerm);
+      });
+    }
+
+    function renderUsersSummary() {
+      const tbody = document.getElementById('usersSummaryBody');
+      const mobileBox = document.getElementById('mobileUsersSummary');
+
+      tbody.innerHTML = '';
+      mobileBox.innerHTML = '';
+
+      const filteredUsers = getFilteredUsersSummary();
+
+      if (filteredUsers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" class="muted">לא נמצאו עובדים להצגה.</td>
+          </tr>
+        `;
+        mobileBox.innerHTML = `<div class="muted">לא נמצאו עובדים להצגה.</div>`;
+        return;
+      }
+
+      for (const user of filteredUsers) {
+        const roleDisplay = getRoleDisplay(user);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(user.fullName || '')}</td>
+          <td>${escapeHtml(user.email || '')}</td>
+          <td>${escapeHtml(user.phone || '')}</td>
+          <td>${escapeHtml(roleDisplay || '-')}</td>
+          <td>${escapeHtml(user.departmentName || '-')}</td>
+          <td>
+            ${user.submitted
+              ? '<span class="badge badge-success">הגיש</span>'
+              : '<span class="badge badge-warning">לא הגיש</span>'}
+          </td>
+          <td>${Number(user.totalRequests || 0)}</td>
+          <td>${Number(user.morningCount || 0)}</td>
+          <td>${Number(user.eveningCount || 0)}</td>
+          <td>${Number(user.vacationCount || 0)}</td>
+          <td>${Number(user.reserveCount || 0)}</td>
+          <td>${Number(user.studyCount || 0)}</td>
+          <td>${Number(user.otherCount || 0)}</td>
+        `;
+        tbody.appendChild(tr);
+
+        const mobileCard = document.createElement('div');
+        mobileCard.className = 'mobile-user-card';
+        mobileCard.innerHTML = `
+          <div class="mobile-user-top">
+            <div>
+              <div class="mobile-user-name">${escapeHtml(user.fullName || '')}</div>
+              <div class="mobile-user-meta">
+                ${escapeHtml(user.email || '')}<br>
+                ${escapeHtml(user.phone || '')}<br>
+                <strong>תפקיד:</strong> ${escapeHtml(roleDisplay || '-')}<br>
+                <strong>מחלקה:</strong> ${escapeHtml(user.departmentName || '-')}
+              </div>
+            </div>
+            <div>
+              ${user.submitted
+                ? '<span class="badge badge-success">הגיש</span>'
+                : '<span class="badge badge-warning">לא הגיש</span>'}
+            </div>
+          </div>
+
+          <div class="mobile-user-stats">
+            <div class="mini-stat"><div class="mini-stat-label">סה"כ בקשות</div><div class="mini-stat-value">${Number(user.totalRequests || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">בוקר</div><div class="mini-stat-value">${Number(user.morningCount || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">ערב</div><div class="mini-stat-value">${Number(user.eveningCount || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">חופש</div><div class="mini-stat-value">${Number(user.vacationCount || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">מילואים</div><div class="mini-stat-value">${Number(user.reserveCount || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">לימודים</div><div class="mini-stat-value">${Number(user.studyCount || 0)}</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">אחר</div><div class="mini-stat-value">${Number(user.otherCount || 0)}</div></div>
+          </div>
+        `;
+        mobileBox.appendChild(mobileCard);
+      }
+    }
+
+    function renderDetailsByUser() {
+      const box = document.getElementById('detailsByUserBox');
+      box.innerHTML = '';
+
+      const filteredUsers = getFilteredUsersSummary();
+      const detailsByUser = Array.isArray(currentReportData?.detailsByUser)
+        ? currentReportData.detailsByUser
+        : [];
+
+      if (filteredUsers.length === 0) {
+        box.innerHTML = `<div class="details-empty">אין פירוט להצגה.</div>`;
+        return;
+      }
+
+      for (const user of filteredUsers) {
+        const match = detailsByUser.find((item) => Number(item.userId) === Number(user.id));
+        const roleDisplay = getRoleDisplay(match || user);
+
+        const userCard = document.createElement('div');
+        userCard.className = 'details-user';
+
+        const requests = Array.isArray(match?.requests) ? match.requests : [];
+
+        let innerHtml = `
+          <h3>${escapeHtml(user.fullName || '')}</h3>
+          <div class="details-meta">
+            <strong>תפקיד:</strong> ${escapeHtml(roleDisplay || '-')}<br>
+            <strong>מחלקה:</strong> ${escapeHtml((match?.departmentName || user.departmentName || '-'))}<br>
+            <strong>סטטוס:</strong> ${user.submitted ? 'הגיש בקשות' : 'לא הגיש בקשות'}
+          </div>
+        `;
+
+        if (!requests.length) {
+          innerHtml += `<div class="details-empty">אין בקשות להצגה עבור עובד זה.</div>`;
+        } else {
+          innerHtml += `<div class="details-list">`;
+
+          for (const req of requests) {
+            innerHtml += `
+              <div class="details-row">
+                <div><strong>יום:</strong> ${escapeHtml(req.dayName || '-')}</div>
+                <div><strong>תאריך:</strong> ${escapeHtml(req.fullDate || '-')}</div>
+                <div><strong>בקשת שיבוץ:</strong> ${escapeHtml(req.shiftType || '-')}</div>
+                <div><strong>התחלה:</strong> ${escapeHtml(req.startTime || '-')}</div>
+                <div><strong>סיום:</strong> ${escapeHtml(req.endTime || '-')}</div>
+              </div>
+            `;
+          }
+
+          innerHtml += `</div>`;
+        }
+
+        userCard.innerHTML = innerHtml;
+        box.appendChild(userCard);
+      }
+    }
+
+    function renderAll(reportData) {
+      renderKpis(reportData);
+      renderShiftBreakdown(reportData);
+      renderUsersSummary();
+      renderDetailsByUser();
+    }
+
+    async function loadManagerReport() {
+      const yearMonth = getSelectedYearMonth();
+      const loadBtn = document.getElementById('loadReportBtn');
+      const sendBtn = document.getElementById('sendReportBtn');
+
+      if (!yearMonth) {
+        showAlert('יש לבחור חודש דוח', 'error');
+        return;
+      }
+
+      loadBtn.disabled = true;
+      sendBtn.disabled = true;
+
+      try {
+        const response = await fetch(
+          `${API_URL}/manager/report-data/${encodeURIComponent(yearMonth)}`,
+          {
+            method: 'GET',
+            headers: authHeaders()
+          }
+        );
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 401) {
+          clearAuth();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1200);
+          return;
+        }
+
+        if (response.status === 403) {
+          showAlert(data.error || 'אין הרשאה למסך מנהל סידור', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בטעינת נתוני דוח');
+        }
+
+        currentReportData = data;
+        renderAll(currentReportData);
+        sendBtn.disabled = false;
+        showAlert(`נתוני החודש ${yearMonth} נטענו בהצלחה`, 'success');
+      } catch (error) {
+        currentReportData = null;
+
+        renderKpis({ totals: {} });
+        document.getElementById('shiftBreakdownGrid').innerHTML =
+          '<div class="muted">אין נתונים להצגה.</div>';
+        document.getElementById('usersSummaryBody').innerHTML =
+          '<tr><td colspan="13" class="muted">אין נתונים להצגה.</td></tr>';
+        document.getElementById('mobileUsersSummary').innerHTML =
+          '<div class="muted">אין נתונים להצגה.</div>';
+        document.getElementById('detailsByUserBox').innerHTML =
+          '<div class="details-empty">אין פירוט להצגה.</div>';
+
+        showAlert(error.message || 'שגיאה בתקשורת עם השרת', 'error');
+      } finally {
+        loadBtn.disabled = false;
+      }
+    }
+
+    async function sendManagerReport() {
+      const yearMonth = getSelectedYearMonth();
+      const sendBtn = document.getElementById('sendReportBtn');
+
+      if (!yearMonth) {
+        showAlert('יש לבחור חודש לדוח', 'error');
+        return;
+      }
+
+      const confirmed = confirm(`לשלוח דוח עבור ${yearMonth}?`);
+      if (!confirmed) {
+        return;
+      }
+
+      sendBtn.disabled = true;
+
+      try {
+        const response = await fetch(
+          `${API_URL}/manager/send-report/${encodeURIComponent(yearMonth)}`,
+          {
+            method: 'POST',
+            headers: authHeaders()
+          }
+        );
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.status === 401) {
+          clearAuth();
+          showAlert('פג תוקף ההתחברות, התחבר מחדש', 'error');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1200);
+          return;
+        }
+
+        if (response.status === 403) {
+          showAlert(data.error || 'אין הרשאה לשליחת דוח', 'error');
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'שגיאה בשליחת הדוח');
+        }
+
+        showAlert(data.message || 'הדוח נשלח בהצלחה', 'success');
+      } catch (error) {
+        showAlert(error.message || 'שגיאה בשליחת הדוח', 'error');
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    function bindFilters() {
+      document.getElementById('submittedFilter').addEventListener('change', () => {
+        if (!currentReportData) return;
+        renderUsersSummary();
+        renderDetailsByUser();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', () => {
+        if (!currentReportData) return;
+        renderUsersSummary();
+        renderDetailsByUser();
+      });
+
+      document.getElementById('reportMonth').addEventListener('change', () => {
+        loadManagerReport();
+      });
+    }
+
+    function initPage() {
+      if (!ensureManagerAccess()) {
+        return;
+      }
+
+      updateTopBar();
+      bindFilters();
+      document.getElementById('reportMonth').value = getDefaultMonthValue();
+      loadManagerReport();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
